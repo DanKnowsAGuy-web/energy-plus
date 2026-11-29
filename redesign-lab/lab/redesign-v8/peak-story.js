@@ -10,6 +10,9 @@
   const tagKw = fig.querySelector(".ps-tag-kw");
   const ceilKw = fig.querySelector(".ps-ceil-kw");
   const chapter = fig.closest(".v2-chapter");
+  /* v8: facility pages set their own peak through data attributes */
+  const KW = fig.dataset.kw || "250", KW_FLAT = fig.dataset.kwFlat || "150";
+  const CHARGE = parseFloat(fig.dataset.charge || "3500"), CHARGE_FLAT = parseFloat(fig.dataset.chargeFlat || "2100");
 
   const qs = new URLSearchParams(location.search);
   const STILL = qs.has("static") ||
@@ -47,7 +50,7 @@
   const stage = (n) => {
     fig.setAttribute("data-stage", String(n));
     setCap(CAPS[n]);
-    const kw = n === 4 ? "150" : "250";
+    const kw = n === 4 ? KW_FLAT : KW;
     if (tagKw) tagKw.textContent = kw;
     if (ceilKw) ceilKw.textContent = kw;
   };
@@ -56,7 +59,7 @@
     timers.forEach(clearTimeout); timers = [];
     stage(4);
     if (cap) cap.textContent = CAPS[4];
-    num.textContent = "$2,100";
+    num.textContent = fmt(CHARGE_FLAT);
     fig.classList.add("is-done");
   };
 
@@ -73,8 +76,8 @@
     const at = (ms, fn) => timers.push(setTimeout(fn, ms));
     at(60, () => stage(1));                                  /* the day draws */
     at(1700, () => stage(2));                                /* the spike */
-    at(3300, () => { stage(3); roll(0, 3500, 1600); });      /* billed all month */
-    at(6600, () => { stage(4); roll(3500, 2100, 1100); });   /* flattened */
+    at(3300, () => { stage(3); roll(0, CHARGE, 1600); });      /* billed all month */
+    at(6600, () => { stage(4); roll(CHARGE, CHARGE_FLAT, 1100); });   /* flattened */
     at(8000, () => fig.classList.add("is-done"));
   };
 

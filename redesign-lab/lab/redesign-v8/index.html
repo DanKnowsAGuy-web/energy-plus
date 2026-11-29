@@ -337,7 +337,7 @@
           <p class="v2-costcard__label">Replacement</p>
           <p class="v2-costcard__stat">5 to <span class="v2-cost-num" data-count-from="5" data-count-to="15">15</span></p>
           <p class="v2-costcard__unit">more years of equipment life</p>
-          <p class="v2-costcard__line">Rooftop units that wear out early cost $260K to $480K per property to replace.<sup class="v2-fn"><a href="#v2-notes">*</a></sup></p>
+          <p class="v2-costcard__line">Equipment that runs matched and clean lasts years longer before it has to be replaced.<sup class="v2-fn"><a href="#v2-notes">*</a></sup></p>
         </article>
 
       </div>
@@ -566,19 +566,26 @@
     </div>
   </section>
 
-  <!-- CHAPTER 6 · YOUR NUMBER -->
-  <section class="v2-section v7-door" id="your-number" aria-labelledby="number-h">
-    <div class="v2-wrap">
-      <div class="v2-secintro v2-reveal">
-        <h2 id="number-h">See what your building overpays.</h2>
-        <p class="v2-sub">Start with your ZIP code and one bill. It takes about a minute, and it&rsquo;s a careful estimate, not a quote.</p>
+  <!-- CHAPTER 6 · YOUR NUMBER: Watt -->
+  <section class="v2-section v8-watt" id="your-number" aria-labelledby="number-h">
+    <div class="v2-wrap" data-reveal-group>
+      <div class="v8-watt__grid">
+        <div class="v8-watt__stage v2-reveal" aria-hidden="true">
+          <div class="v8-watt__bubble" data-watt-line>Hi, I&rsquo;m Watt, your Energy+ AI.</div>
+          <div class="v8-watt__seat" data-watt-seat></div>
+        </div>
+        <div class="v8-watt__copy v2-reveal">
+          <h2 id="number-h">See what your building overpays.</h2>
+          <p class="v2-sub">Watt asks about a dozen quick questions, the same ones a senior energy strategist asks on a first call. Every answer shows you something about your building. About two minutes.</p>
+          <div class="v2-cta">
+            <a class="v2-btn v2-btn--lg" href="../../../walkthrough/">Ask Watt about your building</a>
+          </div>
+          <p class="v8-watt__fine">Tap your answers. No forms to fill in. Cliff checks every number before anything is installed.</p>
+        </div>
       </div>
-      <div class="v8-calc v2-reveal" data-calc>
-        <p class="v8-calc__loading" aria-hidden="true">Loading the calculator&hellip;</p>
-        <iframe id="calc-frame" src="../../overspend-calculator/?embed=1&amp;v=8" title="Energy Plus overspend calculator" loading="lazy"></iframe>
-      </div>
-      <h3 class="v8-door__h v2-reveal">Want more detail? Take the two-minute walkthrough for your type of building.</h3>
+      <h3 class="v8-door__h v2-reveal">Or start with your type of building.</h3>
       <div class="v7-door__grid v2-reveal"><a class="v7-door__tile" href="../../../walkthrough/?f=grocery"><span>Supermarket / Grocery</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=cold"><span>Cold Storage / Food Distribution</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=hotel"><span>Hotels / Hospitality</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=qsr"><span>Multi-Unit Restaurants</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=cstore"><span>Convenience / Fuel</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=health"><span>Senior Living / Healthcare</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=ind"><span>Manufacturing / Industrial</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=fit"><span>Fitness Centers</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=dc"><span>Data Centers</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=mf"><span>Multifamily</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=office"><span>Office / School / General</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a><a class="v7-door__tile" href="../../../walkthrough/?f=retail"><span>Retail Centers / Multi-Tenant</span><span class="v7-door__go" aria-hidden="true">&rarr;</span></a></div>
+
     </div>
   </section>
 
@@ -919,6 +926,7 @@
 <script src="v7.js" defer></script>
 <script src="peak-story.js" defer></script>
 <script src="bill.js" defer></script>
+<script src="../../../walkthrough/watt.js" defer></script>
 <script src="v8.js" defer></script>
 </body>
 </html>

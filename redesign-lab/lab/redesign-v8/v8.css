@@ -34,11 +34,33 @@
   .v8-bubbles circle { animation: none; }
 }
 
-/* ---------- quick calculator ---------- */
-.v8-calc { position: relative; max-width: 52rem; min-height: 22rem; }
-.v8-calc.is-loaded { min-height: 0; }
-.v8-calc iframe { display: block; width: 100%; height: 34rem; border: 0; transition: height 0.4s var(--ease); }
-.v8-calc__loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--faint); font-size: 1rem; }
+/* ---------- Watt (replaces the calculator) ---------- */
+.v8-watt__grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+@media (min-width: 900px) { .v8-watt__grid { grid-template-columns: 0.9fr 1.1fr; } }
+.v8-watt__stage {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.4rem;
+  background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-card);
+  padding: clamp(2rem, 5vw, 3.2rem) clamp(1.2rem, 4vw, 2.4rem);
+}
+.v8-watt__bubble {
+  position: relative; max-width: 22rem; min-height: 3.2em; padding: 1rem 1.25rem; border-radius: 18px;
+  background: var(--paper); color: var(--ink); font-size: var(--body); line-height: 1.4; text-align: center;
+  transition: opacity 0.25s ease;
+}
+.v8-watt__bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -9px; width: 18px; height: 18px; margin-left: -9px;
+  background: var(--paper); transform: rotate(45deg); border-radius: 3px;
+}
+.v8-watt__bubble.is-swapping { opacity: 0; }
+.v8-watt__seat { width: clamp(120px, 26vw, 168px); }
+.v8-watt__seat svg { width: 100%; height: auto; }
+.v8-watt__copy .v2-secintro, .v8-watt__copy h2 { font-size: var(--h-2); }
+.v8-watt__copy .v2-sub { margin-top: 1rem; font-size: var(--sub); color: var(--body-c); line-height: 1.5; }
+.v8-watt__fine { margin-top: 1.1rem; font-size: 1rem; color: var(--faint); }
+.watt { display: block; overflow: visible; }
+.watt .w-body { fill: var(--petrol); stroke: var(--petrol); }
+.watt .w-eye { fill: #fff; }
+.watt .w-acc { fill: var(--ochre); transition: opacity 0.35s ease; }
 .v8-door__h {
   margin: 0 0 1.4rem; padding-top: clamp(3rem, 6vw, 4.5rem); max-width: 40rem;
   font-size: var(--card-h); line-height: 1.2; color: var(--ink);
@@ -59,3 +81,21 @@
 .v8-stakes__plate { margin: 0; }
 .v8-stakes__plate img { display: block; width: 100%; height: auto; border-radius: var(--r-media); box-shadow: var(--shadow-card); }
 .v8-stakes__plate figcaption { margin-top: 0.8rem; font-size: 0.95rem; color: var(--faint); }
+
+/* ---------- facility pages: what's different about this building ---------- */
+.v8-sig { background: var(--paper-2); }
+.v8-sig .v2-secintro { max-width: 52rem; }
+.v8-sig__grid { display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+@media (min-width: 860px) { .v8-sig__grid { grid-template-columns: repeat(3, 1fr); } }
+.v8-sig__card {
+  background: var(--card); border-radius: var(--r-card); box-shadow: var(--shadow-card);
+  padding: clamp(1.4rem, 3vw, 2rem);
+}
+.v8-sig__n { display: block; font-family: var(--font-mono); font-size: 1rem; color: var(--faint); margin-bottom: 0.9rem; }
+.v8-sig__card h3 { font-size: var(--card-h); line-height: 1.15; color: var(--ink); }
+.v8-sig__card p { margin-top: 0.8rem; font-size: var(--body); line-height: 1.55; color: var(--body-c); }
+.v8-other { margin-top: 1.4rem; font-size: 1.05rem; color: var(--body-c); }
+.v8-other a { color: var(--petrol); text-decoration: underline; text-underline-offset: 3px; }
+.v8-payoff__fleet { margin-top: 0.6rem; font-size: var(--body); color: var(--ink); font-weight: 600; }
+.v8-watt a.v2-btn, .v8-watt a.v2-btn:visited { color: #fff; text-decoration: none; display: inline-flex; align-items: center; }
+.v8-watt a.v2-btn:hover { color: #fff; }

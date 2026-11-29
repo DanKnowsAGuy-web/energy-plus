@@ -35,3 +35,16 @@ the quick ZIP code calculator above the facility walkthroughs (from the live
 site), "Waiting isn't free" with the aging-roof plate (from the live site),
 and a skepticism line under "So why isn't anyone fixing this?" (from July).
 New code lives in v8.css and v8.js.
+
+v8 update: the ZIP calculator is gone; "See what your building overpays" is now
+Watt's section (his avatar cycles through his states with a line for each) and
+sends visitors into the walkthrough. Peak story reads its kW and charges from
+data attributes so facility pages can set their own.
+
+v8 facility pages (lab/redesign-v8-grocery, -cold-storage, -hotels, -restaurants,
+-healthcare) are generated from v8 by build-v8-facilities.py. Each one reuses
+v8's CSS/JS and swaps in: hero, the third bill chapter (refrigeration, guest
+rooms, kitchen + roof, air), a recomputed example bill, a "What's different
+about ..." section, Watt deep-linked to that facility's path, the fixes intro,
+and the stakes. Cold storage and healthcare move power quality up (motor-heavy).
+Edit the general page or the FACILITIES list, then re-run the script.
