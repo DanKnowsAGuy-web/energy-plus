@@ -525,6 +525,121 @@ def metric_section(m):
     ) % dict(m, rate=rate)
 
 
+# ---------------------------------------------------------------------------
+# Three sliders per page: monthly bill (Watt's bill bands), share saved
+# (Watt's typical low to high for the type), and the type's money measure
+# (a sourced low-to-high span). Headline ratio follows the third slider.
+# ---------------------------------------------------------------------------
+M3 = {
+  "grocery": dict(kind="margin", bills=(5000, 200000), sav=(15, 35), k=(1.0, 5.5, 2.1, 0.1),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in sales</b>.",
+    why="Grocers keep about 2 cents of every sales dollar, and the best-run chains about 5. A dollar off the power bill drops straight to profit. Move the sliders to match your stores.",
+    k_label="Your net profit margin", big_label="in new sales a year, to earn the same profit",
+    k_src="Margin span: FMI average 2.1% (2025); Kroger about 2.5%; Sprouts about 5.4%.", k_url="https://www.fmi.org/our-research/supermarket-facts"),
+  "cold-storage": dict(kind="margin", bills=(3000, 160000), sav=(16, 37), k=(0.5, 3.0, 2.0, 0.1),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in sales</b>.",
+    why="Food distribution runs on thin margins, from well under 1% to about 2%. A dollar off the power bill drops straight to profit. Move the sliders to match your operation.",
+    k_label="Your net profit margin", big_label="in new business a year, to earn the same profit",
+    k_src="Margin span: United Natural Foods 0.25%, Performance Food Group 0.38%, US Foods 1.88%, Sysco about 2.2% (2025).", k_url="https://ycharts.com/companies/USFD/profit_margin"),
+  "hotels": dict(kind="rooms", adr=160.54, bills=(3000, 200000), sav=(17, 34), k=(30, 45, 35, 1),
+    h="Every <b><span data-o=\"ratio\"></span></b> you save is the profit from <b>one more room-night</b>.",
+    why="The average U.S. room sells for about $161 a night. Hotels keep roughly 35% to 45% of revenue as gross operating profit, depending on the year and the hotel. Energy savings are that profit, with no extra guests.",
+    k_label="Your GOP margin", big_label="room-nights a year you&rsquo;d have to sell to earn the same profit",
+    k_src="ADR: CoStar, 2025 U.S. $160.54. GOP span: CBRE 34.8% (2025); HotelData.com 44.9% (H1 2026).", k_url="https://lodgingmagazine.com/?p=124116"),
+  "restaurants": dict(kind="margin", bills=(1000, 45000), sav=(22, 43), k=(3, 24, 4, 0.5),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in sales</b>.",
+    why="A typical restaurant keeps 3 to 5 cents of each sales dollar after everything. At the four-wall (restaurant) level, the strongest chains run above 20%. Set the margin you manage to, and the bill for your locations.",
+    k_label="Your margin (net to four-wall)", big_label="in new sales a year, to earn the same profit",
+    k_src="Margin span: National Restaurant Association, typical pre-tax 3% to 5%; Chipotle restaurant-level margin 23.4% (Q4 2025).", k_url="https://www.restaurant.org/research-and-media/research/restaurant-economic-insights/analysis-commentary/elevated-costs-continue-to-pressure-restaurant-profitability/"),
+  "convenience": dict(kind="margin", bills=(800, 35000), sav=(17, 38), k=(1, 5, 3, 0.1),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in sales</b>.",
+    why="NACS found the typical in-store basket made about 1 cent of profit after expenses. Across fuel and inside sales, stores keep a few cents per dollar. A dollar off the power bill is worth a lot of customers.",
+    k_label="Your pretax margin on total sales", big_label="in new sales a year, to earn the same profit",
+    k_src="NACS: about 1 cent profit per in-store basket (2024); store benchmarks show pretax profit around 3% to 4.5% of total sales.", k_url="https://nacsmagazine.com/issues/june-2026/nacs-state-of-the-industry-summit-2026-takeaways"),
+  "healthcare": dict(kind="margin", bills=(4000, 300000), sav=(16, 32), k=(1, 8, 1.8, 0.1),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in revenue</b>.",
+    why="The median U.S. hospital ran about a 1.8% operating margin in August 2026, or about 7% before system overhead is charged back. A dollar off the power bill goes straight to care.",
+    k_label="Your operating margin", big_label="in revenue a year, to earn the same margin",
+    k_src="Margin span: Kaufman Hall via Becker&rsquo;s, Aug 2026 median 1.8% with allocations, 7.3% without.", k_url="https://www.beckershospitalreview.com/finance/why-43-of-hospitals-are-losing-money/"),
+  "manufacturing": dict(kind="margin", bills=(3000, 220000), sav=(14, 23), k=(3, 15, 8, 0.5),
+    h="Every $1 you save on energy is worth about <b><span data-o=\"ratio\"></span> in sales</b>.",
+    why="U.S. manufacturers as a whole kept about 12 cents per sales dollar after taxes at the end of 2025, pulled up by the largest companies. Many plants run well below that. Set the margin your plant runs at.",
+    k_label="Your net profit margin", big_label="in new sales a year, to earn the same profit",
+    k_src="All-manufacturing average: U.S. Census Bureau Quarterly Financial Report, Q4 2025 (about 11.8%). Span shown is a working range.", k_url="https://www.census.gov/econ/qfr/"),
+  "fitness": dict(kind="dues", bills=(1500, 90000), sav=(24, 44), k=(20, 180, 69, 1),
+    h="Every <b><span data-o=\"ratio\"></span></b> you save a month is worth <b>one more member</b>.",
+    why="Dues run from about $20 a month at budget gyms to $180 or more at boutique studios. The average is about $69. Energy savings are dues you keep without selling a single membership.",
+    k_label="Your average monthly dues", big_label="members&rsquo; worth of dues, every month",
+    k_src="Dues: Health &amp; Fitness Association average $69 (2024); Planet Fitness average dues paid $19.51 (2025).", k_url="https://walnutinvest.com/stats/gym-membership-cost-statistics"),
+  "data-centers": dict(kind="pue", bills=(5000, 400000), sav=(15, 31), k=(1.20, 2.00, 1.54, 0.01),
+    h="Every 1 kW of servers costs you <b><span data-o=\"ratio\"></span> more</b> to support.",
+    why="The average data center runs at a PUE of 1.54, and that number has barely moved in six years. Newer sites do better, older ones worse. Everything above 1.0 is power that never reaches a server.",
+    k_label="Your PUE", big_label="of your yearly bill goes to cooling, fans, and losses",
+    k_src="PUE: Uptime Institute Global Data Center Survey 2025, average 1.54; sites built in the last five years average 1.48.", k_url="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025"),
+  "multifamily": dict(kind="cap", bills=(2000, 120000), sav=(20, 37), k=(4.5, 6.5, 5.5, 0.05),
+    h="Every $1 of NOI you add is worth about <b><span data-o=\"ratio\"></span> in property value</b>.",
+    why="Apartment cap rates mostly run from about 4.5% in the strongest markets to 6.5% for older assets. Cut a dollar from the house meter and the property is worth that many dollars more.",
+    k_label="Your cap rate", big_label="added to what the property is worth",
+    k_src="Cap rates: Commercial Observer, 2026 CMBS garden multifamily 5.51%; CBRE H1 2026 NYC stabilized 5% to 5.5%.", k_url="https://commercialobserver.com/?p=571508"),
+  "office": dict(kind="cap", bills=(2000, 150000), sav=(23, 41), k=(6, 12.5, 7.9, 0.1),
+    h="Every $1 of NOI you add is worth about <b><span data-o=\"ratio\"></span> in building value</b>.",
+    why="Office cap rates run from about 6% for top downtown buildings to 12.5% for suburban buildings in soft markets. For a school, every dollar saved goes back to the classroom instead.",
+    k_label="Your cap rate", big_label="added to what the building is worth",
+    k_src="Cap rates: Apartment Loan Store Q2 2026 office average 7.9%; CBRE H1 2026 Midwest suburban Class A 10% to 12.5%.", k_url="https://apartmentloanstore.com/index.php/node/12718"),
+  "retail-centers": dict(kind="cap", bills=(1500, 100000), sav=(23, 44), k=(6, 9, 6.5, 0.05),
+    h="Every $1 of NOI you add is worth about <b><span data-o=\"ratio\"></span> in property value</b>.",
+    why="Anchored centers trade around 6.5%, while malls run closer to 9%. Cut a dollar from the house meter and the center is worth that many dollars more.",
+    k_label="Your cap rate", big_label="added to what the center is worth",
+    k_src="Cap rates: Commercial Observer, 2026 CMBS anchored retail 6.48%, super-regional malls 8.94%.", k_url="https://commercialobserver.com/?p=571508"),
+}
+
+
+def metric3_section(slug, b_default, pct_default):
+    import math
+    c = M3[slug]
+    m = METRICS[slug]
+    lo, hi = c["bills"]
+    bpos = int(round(1000 * math.log(max(lo, min(hi, b_default)) / lo) / math.log(hi / lo)))
+    plo, phi = c["sav"]
+    pdef = max(plo, min(phi, pct_default))
+    kmin, kmax, kdef, kstep = c["k"]
+    adr = ' data-adr="%s"' % c["adr"] if "adr" in c else ""
+    def slider(key, label, mn, mx, val, step, extra=""):
+        return ('          <div class="v8-sl">\n'
+                '            <label class="v8-metric__label" for="sl-%s"><span>%s</span><b data-o="%s"></b></label>\n'
+                '            <input id="sl-%s" type="range" data-s="%s" min="%s" max="%s" step="%s" value="%s"%s>\n'
+                '          </div>\n') % (key, label, key, key, key, mn, mx, step, val, extra)
+    return (
+        '  <!-- FACILITY · what a dollar saved is worth (three sliders) -->\n'
+        '  <section class="v8-metric" aria-labelledby="metric-h">\n'
+        '    <div class="v2-wrap">\n'
+        '      <div class="v8-metric__grid" data-metric data-kind="%(kind)s"%(adr)s>\n'
+        '        <div>\n'
+        '          <p class="v2-eyebrow">%(eyebrow)s</p>\n'
+        '          <h2 id="metric-h" class="v8-metric__h">%(h)s</h2>\n'
+        '          <p class="v8-metric__why">%(why)s</p>\n'
+        '        </div>\n'
+        '        <div class="v8-metric__card">\n'
+        '%(s1)s%(s2)s%(s3)s'
+        '          <div class="v8-metric__result">\n'
+        '            <p class="v8-metric__save">%(save_line)s</p>\n'
+        '            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>\n'
+        '            <p class="v8-metric__outlabel">%(big_label)s</p>\n'
+        '          </div>\n'
+        '          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="%(k_url)s" target="_blank" rel="noopener">%(k_src)s</a></p>\n'
+        '        </div>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '  </section>\n\n'
+    ) % dict(kind=c["kind"], adr=adr, eyebrow=m["eyebrow"], h=c["h"], why=c["why"], big_label=c["big_label"],
+             save_line=('You save <b data-o="save"></b> a month, <b data-o="year"></b> a year. Today, about' if c["kind"] == "pue"
+                        else 'Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth'),
+             k_url=c["k_url"], k_src=c["k_src"],
+             s1=slider("bill", "Monthly energy bill", 0, 1000, bpos, 1, ' data-lo="%d" data-hi="%d"' % (lo, hi)),
+             s2=slider("pct", "Share of the bill saved", plo, phi, pdef, 1),
+             s3=slider("k", c["k_label"], kmin, kmax, kdef, kstep))
+
+
 def money(x):
     return "${:,.0f}".format(x)
 
@@ -698,7 +813,7 @@ def build(fac, src):
     s = must(s, "Fifteen minutes to see if your building qualifies.", "Fifteen minutes to see if your %s qualifies." % noun)
     # what a dollar saved is worth, right under the hero
     m = METRICS[fac["slug"]]
-    s = must(s, "  <!-- v5 · THE MAP", metric_section(m) + "  <!-- v5 · THE MAP")
+    s = must(s, "  <!-- v5 · THE MAP", metric3_section(fac["slug"], b["t0"], round(b["save"] / b["t0"] * 100)) + "  <!-- v5 · THE MAP")
     s = must(s, '<script src="../redesign-v8/v8.js" defer></script>',
              '<script src="../redesign-v8/v8.js" defer></script>\n<script src="../redesign-v8/v8-metric.js" defer></script>')
     # the equipment this building pays to replace

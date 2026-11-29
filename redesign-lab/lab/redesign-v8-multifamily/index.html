@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="cap">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth to an owner</p>
-          <h2 id="metric-h" class="v8-metric__h">Every $1 of NOI you add is worth about <b>$18 in property value</b>.</h2>
-          <p class="v8-metric__why">Garden apartments traded around a 5.5% cap rate in 2026. Cut a dollar from the house meter and the property is worth about $18 more.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 of NOI you add is worth about <b><span data-o="ratio"></span> in property value</b>.</h2>
+          <p class="v8-metric__why">Apartment cap rates mostly run from about 4.5% in the strongest markets to 6.5% for older assets. Cut a dollar from the house meter and the property is worth that many dollars more.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="cap" data-k="0.0551">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="250" max="15000" step="50" value="1400">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">added to what the property is worth</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year in added NOI.</p>
-          <p class="v8-src"><a href="https://commercialobserver.com/?p=571508" target="_blank" rel="noopener">Source: Commercial Observer, 2026 CMBS cap rates (garden multifamily 5.51%).</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="314" data-lo="2000" data-hi="120000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="20" max="37" step="1" value="20">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your cap rate</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="4.5" max="6.5" step="0.05" value="5.5">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">added to what the property is worth</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://commercialobserver.com/?p=571508" target="_blank" rel="noopener">Cap rates: Commercial Observer, 2026 CMBS garden multifamily 5.51%; CBRE H1 2026 NYC stabilized 5% to 5.5%.</a></p>
         </div>
       </div>
     </div>

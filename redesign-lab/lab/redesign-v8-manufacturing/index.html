@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="margin">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth to a manufacturer</p>
-          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b>$8.50 in sales</b>.</h2>
-          <p class="v8-metric__why">U.S. manufacturers kept about 12 cents of every sales dollar after taxes at the end of 2025. A dollar off the power bill is a dollar of profit. Earning it on the line takes about $8.50 in sales.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b><span data-o="ratio"></span> in sales</b>.</h2>
+          <p class="v8-metric__why">U.S. manufacturers as a whole kept about 12 cents per sales dollar after taxes at the end of 2025, pulled up by the largest companies. Many plants run well below that. Set the margin your plant runs at.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="margin" data-k="0.118">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="500" max="30000" step="100" value="2400">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">in new sales a year, to earn the same profit</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.</p>
-          <p class="v8-src"><a href="https://www.census.gov/econ/qfr/" target="_blank" rel="noopener">Source: U.S. Census Bureau Quarterly Financial Report, Q4 2025 ($247.3B after-tax profit on $2,088.9B sales).</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="328" data-lo="3000" data-hi="220000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="14" max="23" step="1" value="19">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your net profit margin</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="3" max="15" step="0.5" value="8">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">in new sales a year, to earn the same profit</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://www.census.gov/econ/qfr/" target="_blank" rel="noopener">All-manufacturing average: U.S. Census Bureau Quarterly Financial Report, Q4 2025 (about 11.8%). Span shown is a working range.</a></p>
         </div>
       </div>
     </div>

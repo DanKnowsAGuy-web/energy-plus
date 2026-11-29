@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="rooms" data-adr="160.54">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth to a hotel</p>
-          <h2 id="metric-h" class="v8-metric__h">Every <b>$56</b> you save is the profit from <b>one more room-night</b>.</h2>
-          <p class="v8-metric__why">The average U.S. room sells for about $161 a night, and hotels keep about 35% of revenue as gross operating profit. That&rsquo;s about $56 of profit per room-night. Energy savings are profit on day one.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every <b><span data-o="ratio"></span></b> you save is the profit from <b>one more room-night</b>.</h2>
+          <p class="v8-metric__why">The average U.S. room sells for about $161 a night. Hotels keep roughly 35% to 45% of revenue as gross operating profit, depending on the year and the hotel. Energy savings are that profit, with no extra guests.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="per" data-k="55.87">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="500" max="20000" step="100" value="3200">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">room-nights you&rsquo;d have to sell each year to earn the same profit</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, with no extra guests to clean up after.</p>
-          <p class="v8-src"><a href="https://lodgingmagazine.com/?p=124116" target="_blank" rel="noopener">Sources: CoStar, 2025 U.S. ADR $160.54; CBRE, 2025 GOP margin 34.8%.</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="386" data-lo="3000" data-hi="200000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="17" max="34" step="1" value="21">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your GOP margin</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="30" max="45" step="1" value="35">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">room-nights a year you&rsquo;d have to sell to earn the same profit</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://lodgingmagazine.com/?p=124116" target="_blank" rel="noopener">ADR: CoStar, 2025 U.S. $160.54. GOP span: CBRE 34.8% (2025); HotelData.com 44.9% (H1 2026).</a></p>
         </div>
       </div>
     </div>

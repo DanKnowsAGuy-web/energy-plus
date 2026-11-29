@@ -137,3 +137,14 @@
 .v8-metric .v8-metric__outlabel { font-size: 1.2rem; }
 .v8-metric .v8-metric__sub { font-size: 1.15rem; }
 .v8-metric .v8-src { font-size: 1rem; }
+
+/* three-slider version */
+.v8-metric__grid { align-items: start; }
+.v8-sl + .v8-sl { margin-top: 0.4rem; }
+.v8-metric input[type=range] { margin: 0.5rem 0 0.9rem; }
+.v8-metric__result { margin-top: 2rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.v8-metric .v8-metric__save { font-size: 1.15rem; color: var(--body-c); margin-bottom: 0.7rem; }
+.v8-metric__save b { font-family: var(--font-mono); color: var(--ink); font-weight: 600; }
+.v8-metric__card .v8-metric__result { margin-top: 1.2rem; padding-top: 1.3rem; }
+.v8-metric__label { flex-wrap: wrap; }
+.v8-metric__card .v8-src { margin-top: 1.4rem; }

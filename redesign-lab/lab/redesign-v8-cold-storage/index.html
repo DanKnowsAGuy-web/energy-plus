@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="margin">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth in food distribution</p>
-          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b>$50 in sales</b>.</h2>
-          <p class="v8-metric__why">Food distribution runs on about 2 cents of profit per sales dollar. A dollar off the power bill drops straight to profit. Earning it on volume takes about $50 in new business.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b><span data-o="ratio"></span> in sales</b>.</h2>
+          <p class="v8-metric__why">Food distribution runs on thin margins, from well under 1% to about 2%. A dollar off the power bill drops straight to profit. Move the sliders to match your operation.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="margin" data-k="0.02">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="500" max="20000" step="100" value="2900">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">in new business a year, to earn the same profit</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.</p>
-          <p class="v8-src"><a href="https://ycharts.com/companies/USFD/profit_margin" target="_blank" rel="noopener">Source: Sysco and US Foods, net profit margins about 1.9% to 2.2% (2025).</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="431" data-lo="3000" data-hi="160000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="16" max="37" step="1" value="18">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your net profit margin</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="0.5" max="3.0" step="0.1" value="2.0">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">in new business a year, to earn the same profit</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://ycharts.com/companies/USFD/profit_margin" target="_blank" rel="noopener">Margin span: United Natural Foods 0.25%, Performance Food Group 0.38%, US Foods 1.88%, Sysco about 2.2% (2025).</a></p>
         </div>
       </div>
     </div>

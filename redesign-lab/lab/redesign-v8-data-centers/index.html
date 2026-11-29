@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="pue">
         <div>
           <p class="v2-eyebrow">What a watt costs a data center</p>
-          <h2 id="metric-h" class="v8-metric__h">Every 1 kW of servers costs you <b>0.54 kW more</b> to support.</h2>
-          <p class="v8-metric__why">The average data center runs at a PUE of 1.54, and that number has barely moved in six years. Everything above 1.0 is cooling, fans, and losses: power you pay for that never reaches a server.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every 1 kW of servers costs you <b><span data-o="ratio"></span> more</b> to support.</h2>
+          <p class="v8-metric__why">The average data center runs at a PUE of 1.54, and that number has barely moved in six years. Newer sites do better, older ones worse. Everything above 1.0 is power that never reaches a server.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="pue" data-k="1.54" data-rate="0.1">
-          <label class="v8-metric__label" for="metric-range"><span>Your IT load</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="100" max="3000" step="50" value="500">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">a year in overhead power, at 10 cents per kWh</p>
-          <p class="v8-metric__sub">Every 0.1 you cut from your PUE saves <b data-metric-out2></b> a year.</p>
-          <p class="v8-src"><a href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025" target="_blank" rel="noopener">Source: Uptime Institute Global Data Center Survey 2025, average PUE 1.54.</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="286" data-lo="5000" data-hi="400000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="15" max="31" step="1" value="15">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your PUE</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="1.2" max="2.0" step="0.01" value="1.54">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">You save <b data-o="save"></b> a month, <b data-o="year"></b> a year. Today, about</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">of your yearly bill goes to cooling, fans, and losses</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025" target="_blank" rel="noopener">PUE: Uptime Institute Global Data Center Survey 2025, average 1.54; sites built in the last five years average 1.48.</a></p>
         </div>
       </div>
     </div>

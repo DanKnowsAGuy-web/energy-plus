@@ -59,3 +59,9 @@ members (fitness), property value at the cap rate (multifamily, office, retail),
 overhead power at PUE 1.54 (data centers). The stakes section and the replacement
 cost card now name the equipment that costs that building type the most to replace.
 Every figure carries its source on the page; the numbers live in METRICS in the build script.
+
+Metric update 2: the metric block now has three sliders: monthly bill (Watt's bill
+bands for the type, log scale), share saved (Watt's typical low-to-high for the
+type, from the engine run across all states and bill bands), and the type's money
+measure over a sourced span (margin, GOP margin, dues, cap rate, or PUE). The
+headline ratio follows the third slider. Spans live in M3 in the build script.

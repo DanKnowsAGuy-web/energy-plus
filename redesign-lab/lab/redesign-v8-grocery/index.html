@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="margin">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth to a supermarket</p>
-          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b>$48 in sales</b>.</h2>
-          <p class="v8-metric__why">Grocers keep about 2 cents of every sales dollar. A dollar off the power bill drops straight to profit. Earning that same dollar at the register takes about $48 in new sales.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b><span data-o="ratio"></span> in sales</b>.</h2>
+          <p class="v8-metric__why">Grocers keep about 2 cents of every sales dollar, and the best-run chains about 5. A dollar off the power bill drops straight to profit. Move the sliders to match your stores.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="margin" data-k="0.021">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="500" max="20000" step="100" value="3900">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">in new sales a year, to earn the same profit</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.</p>
-          <p class="v8-src"><a href="https://www.fmi.org/our-research/supermarket-facts" target="_blank" rel="noopener">Source: FMI, average net profit for food retailers, 2.1% in 2025.</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="397" data-lo="5000" data-hi="200000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="15" max="35" step="1" value="18">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your net profit margin</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="1.0" max="5.5" step="0.1" value="2.1">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">in new sales a year, to earn the same profit</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://www.fmi.org/our-research/supermarket-facts" target="_blank" rel="noopener">Margin span: FMI average 2.1% (2025); Kroger about 2.5%; Sprouts about 5.4%.</a></p>
         </div>
       </div>
     </div>

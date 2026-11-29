@@ -103,22 +103,34 @@
     </div>
   </section>
 
-  <!-- FACILITY · what a dollar saved is worth -->
+  <!-- FACILITY · what a dollar saved is worth (three sliders) -->
   <section class="v8-metric" aria-labelledby="metric-h">
     <div class="v2-wrap">
-      <div class="v8-metric__grid">
+      <div class="v8-metric__grid" data-metric data-kind="margin">
         <div>
           <p class="v2-eyebrow">What a dollar saved is worth to a convenience store</p>
-          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy equals the profit from <b>100 in-store baskets</b>.</h2>
-          <p class="v8-metric__why">NACS found the typical in-store basket made about 1 cent of profit after all expenses. A dollar off the power bill is worth a hundred customers.</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b><span data-o="ratio"></span> in sales</b>.</h2>
+          <p class="v8-metric__why">NACS found the typical in-store basket made about 1 cent of profit after expenses. Across fuel and inside sales, stores keep a few cents per dollar. A dollar off the power bill is worth a lot of customers.</p>
         </div>
-        <div class="v8-metric__card" data-metric data-mode="per" data-k="0.01">
-          <label class="v8-metric__label" for="metric-range"><span>Monthly savings across your stores</span><b data-metric-in></b></label>
-          <input id="metric-range" type="range" min="250" max="20000" step="50" value="7200">
-          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
-          <p class="v8-metric__outlabel">in-store baskets a year to earn the same profit</p>
-          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.</p>
-          <p class="v8-src"><a href="https://nacsmagazine.com/issues/june-2026/nacs-state-of-the-industry-summit-2026-takeaways" target="_blank" rel="noopener">Source: NACS, profit per in-store basket about 1 cent (2024 data).</a></p>
+        <div class="v8-metric__card">
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-bill"><span>Monthly energy bill</span><b data-o="bill"></b></label>
+            <input id="sl-bill" type="range" data-s="bill" min="0" max="1000" step="1" value="182" data-lo="800" data-hi="35000">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-pct"><span>Share of the bill saved</span><b data-o="pct"></b></label>
+            <input id="sl-pct" type="range" data-s="pct" min="17" max="38" step="1" value="18">
+          </div>
+          <div class="v8-sl">
+            <label class="v8-metric__label" for="sl-k"><span>Your pretax margin on total sales</span><b data-o="k"></b></label>
+            <input id="sl-k" type="range" data-s="k" min="1" max="5" step="0.1" value="3">
+          </div>
+          <div class="v8-metric__result">
+            <p class="v8-metric__save">Saving <b data-o="save"></b> a month, <b data-o="year"></b> a year, is worth</p>
+            <div class="v8-metric__out" data-o="big" aria-live="polite"></div>
+            <p class="v8-metric__outlabel">in new sales a year, to earn the same profit</p>
+          </div>
+          <p class="v8-src">Bill and savings ranges: Watt, Energy Plus estimates for this building type. <a href="https://nacsmagazine.com/issues/june-2026/nacs-state-of-the-industry-summit-2026-takeaways" target="_blank" rel="noopener">NACS: about 1 cent profit per in-store basket (2024); store benchmarks show pretax profit around 3% to 4.5% of total sales.</a></p>
         </div>
       </div>
     </div>
