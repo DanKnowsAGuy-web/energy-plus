@@ -41,8 +41,10 @@ Watt's section (his avatar cycles through his states with a line for each) and
 sends visitors into the walkthrough. Peak story reads its kW and charges from
 data attributes so facility pages can set their own.
 
-v8 facility pages (lab/redesign-v8-grocery, -cold-storage, -hotels, -restaurants,
--healthcare) are generated from v8 by build-v8-facilities.py. Each one reuses
+v8 facility pages, one per Watt facility type (grocery, cold-storage, hotels, restaurants,
+healthcare, convenience, manufacturing, fitness, data-centers, multifamily, office,
+retail-centers; folders lab/redesign-v8-<slug>,
+are generated from v8 by build-v8-facilities.py. Each one reuses
 v8's CSS/JS and swaps in: hero, the third bill chapter (refrigeration, guest
 rooms, kitchen + roof, air), a recomputed example bill, a "What's different
 about ..." section, Watt deep-linked to that facility's path, the fixes intro,
