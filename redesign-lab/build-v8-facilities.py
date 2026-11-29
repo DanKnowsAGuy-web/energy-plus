@@ -500,7 +500,7 @@ def build(fac, src):
     s = must(s, "Every answer shows you something about your building.", "Every answer shows you something about your %s." % noun)
     s = must(s, '<div class="v8-watt__seat" data-watt-seat></div>',
              '<div class="v8-watt__seat" data-watt-seat data-lines="%s"></div>' % "|".join(fac["watt_lines"]))
-    a = s.index('      <h3 class="v8-door__h v2-reveal">Or start with your type of building.</h3>')
+    a = s.index('      <h3 class="v8-door__h v2-reveal">Or see the story for your type of building.</h3>')
     z = s.index("</div>\n", s.index('<div class="v7-door__grid v2-reveal">')) + len("</div>\n")
     s = s[:a] + '      <p class="v8-other v2-reveal">Not %s? <a href="../redesign-v8/#your-number">See every type of building</a>.</p>\n' % fac["what"] + s[z:]
 
