@@ -28,3 +28,10 @@ three steps on phones and each step's picture plays; Cliff's figures flip
 into place and his photo drifts; the cash flow chart draws itself.
 New code lives in v7.css and v7.js (plus small hooks in building.js and v2.js).
 Reduced motion and ?static=1 keep v6's still states.
+
+v8 (lab/redesign-v8): the hybrid. v7 plus four pieces from earlier versions:
+a power quality section (the pipe and bubbles picture from the August landing),
+the quick ZIP code calculator above the facility walkthroughs (from the live
+site), "Waiting isn't free" with the aging-roof plate (from the live site),
+and a skepticism line under "So why isn't anyone fixing this?" (from July).
+New code lives in v8.css and v8.js.
