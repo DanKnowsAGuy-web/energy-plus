@@ -103,6 +103,27 @@
     </div>
   </section>
 
+  <!-- FACILITY · what a dollar saved is worth -->
+  <section class="v8-metric" aria-labelledby="metric-h">
+    <div class="v2-wrap">
+      <div class="v8-metric__grid">
+        <div>
+          <p class="v2-eyebrow">What a dollar saved is worth in food distribution</p>
+          <h2 id="metric-h" class="v8-metric__h">Every $1 you save on energy is worth about <b>$50 in sales</b>.</h2>
+          <p class="v8-metric__why">Food distribution runs on about 2 cents of profit per sales dollar. A dollar off the power bill drops straight to profit. Earning it on volume takes about $50 in new business.</p>
+        </div>
+        <div class="v8-metric__card" data-metric data-mode="margin" data-k="0.02">
+          <label class="v8-metric__label" for="metric-range"><span>Monthly energy savings</span><b data-metric-in></b></label>
+          <input id="metric-range" type="range" min="500" max="20000" step="100" value="2900">
+          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>
+          <p class="v8-metric__outlabel">in new business a year, to earn the same profit</p>
+          <p class="v8-metric__sub">That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.</p>
+          <p class="v8-src"><a href="https://ycharts.com/companies/USFD/profit_margin" target="_blank" rel="noopener">Source: Sysco and US Foods, net profit margins about 1.9% to 2.2% (2025).</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- v5 · THE MAP: three ways the building overpays; the page then zooms into the first -->
   <section class="v5-map" aria-labelledby="map-h">
     <div class="v2-wrap">
@@ -393,7 +414,7 @@
           <p class="v2-costcard__label">Replacement</p>
           <p class="v2-costcard__stat">5 to <span class="v2-cost-num" data-count-from="5" data-count-to="15">15</span></p>
           <p class="v2-costcard__unit">more years of equipment life</p>
-          <p class="v2-costcard__line">Equipment that runs matched and clean lasts years longer before it has to be replaced.<sup class="v2-fn"><a href="#v2-notes">*</a></sup></p>
+          <p class="v2-costcard__line">Refrigeration systems that wear out early cost hundreds of thousands to replace.<sup class="v2-fn"><a href="#v2-notes">*</a></sup></p>
         </article>
 
       </div>
@@ -724,8 +745,9 @@
         <div class="v2-secintro v2-reveal">
           <h2 id="stakes-h">Waiting isn&rsquo;t free.</h2>
           <p class="v2-sub">The same waste that pads your bill is wearing out your refrigeration years early.</p>
-          <p class="v8-stakes__fig"><span>24/7</span> Your refrigeration never gets a day off, so every year of wasted runtime adds up.</p>
+          <p class="v8-stakes__fig"><span>$235K+</span> to replace a single refrigeration rack at supermarket scale. Cold storage systems are usually bigger.</p>
           <p class="v8-stakes__note">And when refrigeration fails, the whole inventory is at risk.</p>
+          <p class="v8-src"><a href="https://www.hillphoenix.com/case-studies-boost-roi-refrigeration-upgrades/" target="_blank" rel="noopener">Source: Hill Phoenix supermarket case studies.</a></p>
         </div>
         <figure class="v8-stakes__plate v2-reveal">
           <img src="../redesign-v8/stakes-roof.jpg" alt="Illustration: overhead view of an aging commercial roof, with oil and rust streaks running from each rooftop HVAC unit" loading="lazy" width="1200" height="896">
@@ -942,5 +964,6 @@
 <script src="../redesign-v8/bill.js" defer></script>
 <script src="../../../walkthrough/watt.js" defer></script>
 <script src="../redesign-v8/v8.js" defer></script>
+<script src="../redesign-v8/v8-metric.js" defer></script>
 </body>
 </html>

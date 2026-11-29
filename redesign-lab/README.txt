@@ -50,3 +50,12 @@ rooms, kitchen + roof, air), a recomputed example bill, a "What's different
 about ..." section, Watt deep-linked to that facility's path, the fixes intro,
 and the stakes. Cold storage and healthcare move power quality up (motor-heavy).
 Edit the general page or the FACILITIES list, then re-run the script.
+
+v8 facility pages, metric update: each page now opens (right under the hero) with
+"what a dollar saved is worth" for that building type and a slider (v8-metric.js):
+sales-equivalent at the industry margin (grocery, cold storage, restaurants,
+healthcare, manufacturing), room-nights (hotels), in-store baskets (c-stores),
+members (fitness), property value at the cap rate (multifamily, office, retail),
+overhead power at PUE 1.54 (data centers). The stakes section and the replacement
+cost card now name the equipment that costs that building type the most to replace.
+Every figure carries its source on the page; the numbers live in METRICS in the build script.

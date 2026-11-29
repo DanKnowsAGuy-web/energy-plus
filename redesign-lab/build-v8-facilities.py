@@ -346,6 +346,185 @@ FACILITIES = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# What a dollar saved is worth to each building type (slider under the hero),
+# and the big piece of equipment that costs the most to replace.
+# Every figure has its source next to it on the page.
+# ---------------------------------------------------------------------------
+METRICS = {
+  "grocery": dict(
+    eyebrow="What a dollar saved is worth to a supermarket",
+    h="Every $1 you save on energy is worth about <b>$48 in sales</b>.",
+    why="Grocers keep about 2 cents of every sales dollar. A dollar off the power bill drops straight to profit. Earning that same dollar at the register takes about $48 in new sales.",
+    mode="margin", k=0.021, smin=500, smax=20000, step=100, sdef=3900,
+    label="Monthly energy savings", outlabel="in new sales a year, to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.",
+    src="Source: FMI, average net profit for food retailers, 2.1% in 2025.", src_url="https://www.fmi.org/our-research/supermarket-facts",
+    rep_big="$235K to $265K", rep_line="for one supermarket refrigeration rack replacement, in two recent projects.",
+    rep_src="Source: Hill Phoenix supermarket case studies.", rep_url="https://www.hillphoenix.com/case-studies-boost-roi-refrigeration-upgrades/",
+    cost_line="Refrigeration racks that wear out early cost $235K to $265K to replace.",
+  ),
+  "cold-storage": dict(
+    eyebrow="What a dollar saved is worth in food distribution",
+    h="Every $1 you save on energy is worth about <b>$50 in sales</b>.",
+    why="Food distribution runs on about 2 cents of profit per sales dollar. A dollar off the power bill drops straight to profit. Earning it on volume takes about $50 in new business.",
+    mode="margin", k=0.02, smin=500, smax=20000, step=100, sdef=2900,
+    label="Monthly energy savings", outlabel="in new business a year, to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.",
+    src="Source: Sysco and US Foods, net profit margins about 1.9% to 2.2% (2025).", src_url="https://ycharts.com/companies/USFD/profit_margin",
+    rep_big="$235K+", rep_line="to replace a single refrigeration rack at supermarket scale. Cold storage systems are usually bigger.",
+    rep_src="Source: Hill Phoenix supermarket case studies.", rep_url="https://www.hillphoenix.com/case-studies-boost-roi-refrigeration-upgrades/",
+    cost_line="Refrigeration systems that wear out early cost hundreds of thousands to replace.",
+  ),
+  "hotels": dict(
+    eyebrow="What a dollar saved is worth to a hotel",
+    h="Every <b>$56</b> you save is the profit from <b>one more room-night</b>.",
+    why="The average U.S. room sells for about $161 a night, and hotels keep about 35% of revenue as gross operating profit. That&rsquo;s about $56 of profit per room-night. Energy savings are profit on day one.",
+    mode="per", k=55.87, smin=500, smax=20000, step=100, sdef=3200,
+    label="Monthly energy savings", outlabel="room-nights you&rsquo;d have to sell each year to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, with no extra guests to clean up after.",
+    src="Sources: CoStar, 2025 U.S. ADR $160.54; CBRE, 2025 GOP margin 34.8%.", src_url="https://lodgingmagazine.com/?p=124116",
+    rep_big="$900 to $1,800", rep_line="per room to replace a guest room unit, installed. That&rsquo;s $135K to $270K for 150 rooms.",
+    rep_src="Source: PTAC replacement cost guide.", rep_url="https://www.pickcomfort.com/ptac-unit-cost-price-ranges-installation-savings/",
+    cost_line="Guest room units that wear out early cost $900 to $1,800 each to replace.",
+  ),
+  "restaurants": dict(
+    eyebrow="What a dollar saved is worth to a restaurant",
+    h="Every $1 you save on energy is worth about <b>$25 in sales</b>.",
+    why="The median quick-service restaurant keeps about 4 cents of every sales dollar before taxes. A dollar off the power bill is a dollar of profit. Earning it at the counter takes about $25 in sales.",
+    mode="margin", k=0.04, smin=500, smax=30000, step=100, sdef=6800,
+    label="Monthly savings across your locations", outlabel="in new sales a year, to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.",
+    src="Source: National Restaurant Association, 2025 Restaurant Operations Data Abstract (median limited-service pre-tax margin 4.0%).", src_url="https://bloomintelligence.com/blog/restaurant-profit-margins/",
+    rep_big="$9K to $22K", rep_line="to replace one 5-ton rooftop unit, installed. Most restaurants have more than one, plus walk-ins.",
+    rep_src="Source: rooftop unit installed cost guide, 2026.", rep_url="https://latestcost.com/5-ton-rtu-cost-equipment-installation/",
+    cost_line="Rooftop units that wear out early cost $9K to $22K each to replace.",
+  ),
+  "convenience": dict(
+    eyebrow="What a dollar saved is worth to a convenience store",
+    h="Every $1 you save on energy equals the profit from <b>100 in-store baskets</b>.",
+    why="NACS found the typical in-store basket made about 1 cent of profit after all expenses. A dollar off the power bill is worth a hundred customers.",
+    mode="per", k=0.01, smin=250, smax=20000, step=50, sdef=7200,
+    label="Monthly savings across your stores", outlabel="in-store baskets a year to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.",
+    src="Source: NACS, profit per in-store basket about 1 cent (2024 data).", src_url="https://nacsmagazine.com/issues/june-2026/nacs-state-of-the-industry-summit-2026-takeaways",
+    rep_big="$12K to $25K", rep_line="to put in a new walk-in cooler, installed.",
+    rep_src="Source: walk-in cooler installed cost guide, 2026.", rep_url="https://www.thepricer.org/cost-to-install-a-walk-in-cooler/",
+    cost_line="Walk-in coolers that wear out early cost $12K to $25K to replace.",
+  ),
+  "healthcare": dict(
+    eyebrow="What a dollar saved is worth in healthcare",
+    h="Every $1 you save on energy is worth about <b>$56 in revenue</b>.",
+    why="The median U.S. hospital ran about a 1.8% operating margin in August 2026. A dollar off the power bill goes straight to care. Earning it from patients takes about $56 in revenue.",
+    mode="margin", k=0.018, smin=500, smax=20000, step=100, sdef=1900,
+    label="Monthly energy savings", outlabel="in revenue a year, to earn the same margin",
+    sub="That&rsquo;s <b data-metric-out2></b> a year back into care.",
+    src="Source: Kaufman Hall National Hospital Flash Report via Becker&rsquo;s, median operating margin 1.8% (Aug 2026).", src_url="https://www.beckershospitalreview.com/finance/why-43-of-hospitals-are-losing-money/",
+    rep_big="$250K to $650K", rep_line="to replace one 200-ton chiller, installed.",
+    rep_src="Source: chiller installed cost guide, 2026.", rep_url="https://latestcost.com/200-ton-chiller-cost-equipment-installation-prices/",
+    cost_line="Chillers and air handlers that wear out early cost hundreds of thousands to replace.",
+  ),
+  "manufacturing": dict(
+    eyebrow="What a dollar saved is worth to a manufacturer",
+    h="Every $1 you save on energy is worth about <b>$8.50 in sales</b>.",
+    why="U.S. manufacturers kept about 12 cents of every sales dollar after taxes at the end of 2025. A dollar off the power bill is a dollar of profit. Earning it on the line takes about $8.50 in sales.",
+    mode="margin", k=0.118, smin=500, smax=30000, step=100, sdef=2400,
+    label="Monthly energy savings", outlabel="in new sales a year, to earn the same profit",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, straight to the bottom line.",
+    src="Source: U.S. Census Bureau Quarterly Financial Report, Q4 2025 ($247.3B after-tax profit on $2,088.9B sales).", src_url="https://www.census.gov/econ/qfr/",
+    rep_big="$30K to $50K", rep_line="to buy a new 100-hp air compressor. Running one around the clock can cost about $73K a year in power.",
+    rep_src="Source: Compressed Air Challenge fact sheet, 2026.", rep_url="https://www.compressedairchallenge.org/data/sites/1/media/library/factsheets2026/fact-sheet-9-compressed-air-system-economics_updated2026.pdf",
+    cost_line="Motors and compressors that wear out early cost tens of thousands each to replace.",
+  ),
+  "fitness": dict(
+    eyebrow="What a dollar saved is worth to a club",
+    h="Every <b>$69</b> you save a month is worth <b>one more member</b>.",
+    why="The average U.S. gym membership is about $69 a month. Energy savings are dues you keep without selling a single new membership.",
+    mode="members", k=69, smin=100, smax=5000, step=50, sdef=800,
+    label="Monthly energy savings", outlabel="members&rsquo; worth of dues, every month",
+    sub="That&rsquo;s <b data-metric-out2></b> a year, with no new sign-ups needed.",
+    src="Source: Health &amp; Fitness Association, average monthly dues $69 (2024).", src_url="https://walnutinvest.com/stats/gym-membership-cost-statistics",
+    rep_big="$25K to $55K", rep_line="to replace one 20-ton rooftop unit, installed.",
+    rep_src="Source: rooftop unit installed cost guide, 2026.", rep_url="https://latestcost.com/20-ton-rooftop-unit-cost-installation-prices/",
+    cost_line="Rooftop units that wear out early cost $25K to $55K each to replace.",
+  ),
+  "data-centers": dict(
+    eyebrow="What a watt costs a data center",
+    h="Every 1 kW of servers costs you <b>0.54 kW more</b> to support.",
+    why="The average data center runs at a PUE of 1.54, and that number has barely moved in six years. Everything above 1.0 is cooling, fans, and losses: power you pay for that never reaches a server.",
+    mode="pue", k=1.54, rate=0.10, smin=100, smax=3000, step=50, sdef=500,
+    label="Your IT load", outlabel="a year in overhead power, at 10 cents per kWh",
+    sub="Every 0.1 you cut from your PUE saves <b data-metric-out2></b> a year.",
+    src="Source: Uptime Institute Global Data Center Survey 2025, average PUE 1.54.", src_url="https://intelligence.uptimeinstitute.com/resource/uptime-institute-global-data-center-survey-2025",
+    rep_big="$35K to $150K", rep_line="to replace a midsize precision cooling system, installed.",
+    rep_src="Source: precision cooling installed cost guide, 2026.", rep_url="https://latestcost.com/precision-air-conditioner-price-server-rooms-data-centers/",
+    cost_line="Cooling units that wear out early cost $35K to $150K to replace.",
+  ),
+  "multifamily": dict(
+    eyebrow="What a dollar saved is worth to an owner",
+    h="Every $1 of NOI you add is worth about <b>$18 in property value</b>.",
+    why="Garden apartments traded around a 5.5% cap rate in 2026. Cut a dollar from the house meter and the property is worth about $18 more.",
+    mode="cap", k=0.0551, smin=250, smax=15000, step=50, sdef=1400,
+    label="Monthly energy savings", outlabel="added to what the property is worth",
+    sub="That&rsquo;s <b data-metric-out2></b> a year in added NOI.",
+    src="Source: Commercial Observer, 2026 CMBS cap rates (garden multifamily 5.51%).", src_url="https://commercialobserver.com/?p=571508",
+    rep_big="$150K to $500K", rep_line="to replace a 100-ton central chiller, installed.",
+    rep_src="Source: chiller installed cost guide, 2026.", rep_url="https://latestcost.com/100-ton-chiller-cost-equipment-installation-prices/",
+    cost_line="Central plants and common-area units that wear out early cost hundreds of thousands to replace.",
+  ),
+  "office": dict(
+    eyebrow="What a dollar saved is worth to an owner",
+    h="Every $1 of NOI you add is worth about <b>$13 in building value</b>.",
+    why="Office buildings averaged about a 7.9% cap rate in mid-2026. Cut a dollar from the energy bill and the building is worth about $13 more. For a school, that dollar goes back to the classroom.",
+    mode="cap", k=0.079, smin=250, smax=15000, step=50, sdef=2000,
+    label="Monthly energy savings", outlabel="added to what the building is worth",
+    sub="That&rsquo;s <b data-metric-out2></b> a year in added NOI.",
+    src="Source: Apartment Loan Store, Q2 2026 Cap Rate Outlook (office 7.9%).", src_url="https://apartmentloanstore.com/index.php/node/12718",
+    rep_big="$25K to $55K", rep_line="to replace one 20-ton rooftop unit, installed. Most buildings have several.",
+    rep_src="Source: rooftop unit installed cost guide, 2026.", rep_url="https://latestcost.com/20-ton-rooftop-unit-cost-installation-prices/",
+    cost_line="Rooftop units that wear out early cost $25K to $55K each to replace.",
+  ),
+  "retail-centers": dict(
+    eyebrow="What a dollar saved is worth to an owner",
+    h="Every $1 of NOI you add is worth about <b>$15 in property value</b>.",
+    why="Anchored retail centers traded around a 6.5% cap rate in 2026. Cut a dollar from the house meter and the center is worth about $15 more.",
+    mode="cap", k=0.0648, smin=250, smax=15000, step=50, sdef=1400,
+    label="Monthly energy savings", outlabel="added to what the center is worth",
+    sub="That&rsquo;s <b data-metric-out2></b> a year in added NOI.",
+    src="Source: Commercial Observer, 2026 CMBS cap rates (anchored retail 6.48%).", src_url="https://commercialobserver.com/?p=571508",
+    rep_big="$25K to $55K", rep_line="to replace one 20-ton rooftop unit, installed. A center can have dozens.",
+    rep_src="Source: rooftop unit installed cost guide, 2026.", rep_url="https://latestcost.com/20-ton-rooftop-unit-cost-installation-prices/",
+    cost_line="Rooftop units that wear out early cost $25K to $55K each to replace.",
+  ),
+}
+
+
+def metric_section(m):
+    rate = ' data-rate="%s"' % m["rate"] if "rate" in m else ""
+    return (
+        '  <!-- FACILITY · what a dollar saved is worth -->\n'
+        '  <section class="v8-metric" aria-labelledby="metric-h">\n'
+        '    <div class="v2-wrap">\n'
+        '      <div class="v8-metric__grid">\n'
+        '        <div>\n'
+        '          <p class="v2-eyebrow">%(eyebrow)s</p>\n'
+        '          <h2 id="metric-h" class="v8-metric__h">%(h)s</h2>\n'
+        '          <p class="v8-metric__why">%(why)s</p>\n'
+        '        </div>\n'
+        '        <div class="v8-metric__card" data-metric data-mode="%(mode)s" data-k="%(k)s"%(rate)s>\n'
+        '          <label class="v8-metric__label" for="metric-range"><span>%(label)s</span><b data-metric-in></b></label>\n'
+        '          <input id="metric-range" type="range" min="%(smin)s" max="%(smax)s" step="%(step)s" value="%(sdef)s">\n'
+        '          <div class="v8-metric__out" data-metric-out aria-live="polite"></div>\n'
+        '          <p class="v8-metric__outlabel">%(outlabel)s</p>\n'
+        '          <p class="v8-metric__sub">%(sub)s</p>\n'
+        '          <p class="v8-src"><a href="%(src_url)s" target="_blank" rel="noopener">%(src)s</a></p>\n'
+        '        </div>\n'
+        '      </div>\n'
+        '    </div>\n'
+        '  </section>\n\n'
+    ) % dict(m, rate=rate)
+
+
 def money(x):
     return "${:,.0f}".format(x)
 
@@ -517,6 +696,19 @@ def build(fac, src):
     # close
     s = must(s, "Find out what your building is overpaying.</h2>", "Find out what your %s is overpaying.</h2>" % noun)
     s = must(s, "Fifteen minutes to see if your building qualifies.", "Fifteen minutes to see if your %s qualifies." % noun)
+    # what a dollar saved is worth, right under the hero
+    m = METRICS[fac["slug"]]
+    s = must(s, "  <!-- v5 · THE MAP", metric_section(m) + "  <!-- v5 · THE MAP")
+    s = must(s, '<script src="../redesign-v8/v8.js" defer></script>',
+             '<script src="../redesign-v8/v8.js" defer></script>\n<script src="../redesign-v8/v8-metric.js" defer></script>')
+    # the equipment this building pays to replace
+    s = must(s, "Equipment that runs matched and clean lasts years longer before it has to be replaced.<sup",
+             m["cost_line"] + "<sup")
+    a = s.index('<p class="v8-stakes__fig">')
+    z = s.index("</p>", a) + 4
+    s = s[:a] + '<p class="v8-stakes__fig"><span>%s</span> %s</p>' % (m["rep_big"], m["rep_line"]) + s[z:]
+    s = must(s, '<p class="v8-stakes__note">%s</p>' % fac["stakes_note"],
+             '<p class="v8-stakes__note">%s</p>\n          <p class="v8-src"><a href="%s" target="_blank" rel="noopener">%s</a></p>' % (fac["stakes_note"], m["rep_url"], m["rep_src"]))
     return s, b
 
 
