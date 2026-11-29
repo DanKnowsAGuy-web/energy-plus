@@ -1,0 +1,15 @@
+/* CPL versions of the v8 pages */
+.v2-bar__mark img.cpl-mark { height: 40px; width: auto; filter: none; }
+.v2-foot__cpl { display: block; height: 60px; width: auto; }
+.cpl-sheet { border: 0; padding: 0; border-radius: var(--r-card); max-width: min(32rem, 92vw); box-shadow: 0 30px 80px -20px rgb(16 20 22 / 0.45); }
+.cpl-sheet::backdrop { background: rgb(16 20 22 / 0.45); }
+.cpl-sheet__body { position: relative; padding: clamp(1.4rem, 4vw, 2rem); }
+.cpl-sheet h2 { font-size: var(--card-h); line-height: 1.15; color: var(--ink); padding-right: 2rem; }
+.cpl-sheet__to { margin-top: 0.6rem; font-size: 1.1rem; color: var(--body-c); }
+.cpl-sheet__to a { color: var(--petrol); }
+.cpl-sheet textarea { width: 100%; margin-top: 1rem; border: 1px solid var(--rule); border-radius: var(--r-chip); font: inherit; font-size: 1.05rem; padding: 0.8rem; resize: vertical; color: var(--body-c); }
+.cpl-sheet__row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1rem; }
+.cpl-sheet__row a.v2-btn { text-decoration: none; }
+.cpl-sheet__row a.v2-btn:not(.v2-btn--outline) { color: #fff; }
+.cpl-sheet__hint { margin-top: 0.8rem; font-size: 0.95rem; color: var(--faint); }
+.cpl-sheet__x { position: absolute; top: 0.8rem; right: 1rem; border: 0; background: none; font-size: 2rem; line-height: 1; color: var(--faint); cursor: pointer; }

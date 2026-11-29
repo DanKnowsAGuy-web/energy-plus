@@ -65,3 +65,10 @@ bands for the type, log scale), share saved (Watt's typical low-to-high for the
 type, from the engine run across all states and bill bands), and the type's money
 measure over a sourced span (margin, GOP margin, dues, cap rate, or PUE). The
 headline ratio follows the third slider. Spans live in M3 in the build script.
+
+CPL versions (lab/cpl-v8 and lab/cpl-v8-<slug>): built by build-cpl-v8.py from the
+v8 outputs, so run build-v8-facilities.py first, then build-cpl-v8.py. Changes: CPL
+logo, Ron as the contact on every text and booking button (booking opens a text or
+email sheet to Ron, cpl-v8/cpl.js), Cliff framed as the Energy Plus diagnostician CPL
+brings in, Watt as the Energy Plus AI CPL uses, team = Ron, Jonathan, Dan (Founder,
+Energy Plus), disclosures and footer in CPL's name. Not yet listed in the Ally Hub.
