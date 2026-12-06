@@ -22,7 +22,7 @@ FACILITIES = [
   dict(
     slug="grocery", f="grocery", noun="store", nouns="stores", what="a supermarket",
     title="Energy Plus for supermarkets",
-    h1="Stop overpaying to keep your store cold.",
+    h1="Cut your refrigeration bill and keep more of every sale.",
     sub="Refrigeration is about half a supermarket&rsquo;s electric bill. We diagnose your store, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a grocery store (or a few) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=45000, kwh=200000, kw=340, kw_flat=290, kwh_after=176000,
@@ -33,7 +33,7 @@ FACILITIES = [
     ch3_temp="34&deg;", ch3_same="SAME CASE TEMPERATURE &middot; ILLUSTRATIVE",
     ch3_title="Two refrigeration units holding the same 34 degree case. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
     ch3_note="Energy charge, with less compressor runtime",
-    sig_h="Your heating and your refrigeration are fighting each other, and you&rsquo;re paying both sides.",
+    sig_h="Your cases cool the aisles, and your heat warms them back up.",
     sig=[
       ("Open cases chill the aisles.", "Cold air spills off open cases into the store, so the heat runs in the aisles while the refrigeration works to stay cold. You pay both systems to fight."),
       ("Your compressors don&rsquo;t know you&rsquo;re closed.", "Lights and AC may turn down overnight, but refrigeration runs every hour of the year."),
@@ -49,7 +49,7 @@ FACILITIES = [
   dict(
     slug="cold-storage", f="cold", noun="facility", nouns="facilities", what="a cold storage facility",
     title="Energy Plus for cold storage and food distribution",
-    h1="Stop overpaying to keep it frozen.",
+    h1="Lower your freezer energy bill without touching your temperatures.",
     sub="At a frozen site, refrigeration can be around three quarters of the electric bill. We diagnose your facility, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a cold storage / distribution facility and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=75000, kwh=156000, kw=250, kw_flat=200, kwh_after=140400,
@@ -76,7 +76,7 @@ FACILITIES = [
   dict(
     slug="hotels", f="hotel", noun="property", nouns="properties", what="a hotel",
     title="Energy Plus for hotels",
-    h1="Stop paying full price for empty rooms.",
+    h1="Lower your energy bill and add profit to every room-night.",
     sub="Heating and cooling are the biggest part of a hotel&rsquo;s electric bill, and they run whether rooms are full or not. We diagnose your property, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a hotel (or a few) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=100000, kwh=133000, kw=280, kw_flat=220, kwh_after=114400,
@@ -87,7 +87,7 @@ FACILITIES = [
     ch3_temp="72&deg;", ch3_same="SAME ROOM COMFORT &middot; ILLUSTRATIVE",
     ch3_title="Two guest room units keeping the same 72 degrees. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
     ch3_note="Energy charge, with less runtime",
-    sig_h="Your building is paying full price for rooms nobody is in.",
+    sig_h="Your rooms are cooled whether they&rsquo;re booked or not.",
     sig=[
       ("Empty rooms still get cooled.", "Your HVAC runs whether the rooms are full or not. A slow week costs almost as much to cool as a sold-out one."),
       ("The common areas never stop.", "Corridors, lobbies, kitchens, and laundry run every hour. That&rsquo;s where a single fix moves the whole bill."),
@@ -103,7 +103,7 @@ FACILITIES = [
   dict(
     slug="restaurants", f="qsr", noun="restaurant", nouns="restaurants", what="a restaurant",
     title="Energy Plus for multi-unit restaurants",
-    h1="Your kitchen is fighting your AC. You&rsquo;re paying for both.",
+    h1="Cut energy costs at every location, starting with one kitchen.",
     sub="Fryers, grills, and hoods make rooftop units work harder than in almost any other building. We diagnose one restaurant, roll the fixes out to every location, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run restaurants (multiple locations) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=3500, kwh=12400, kw=36, kw_flat=28, kwh_after=10540, fleet=20,
@@ -130,7 +130,7 @@ FACILITIES = [
   dict(
     slug="healthcare", f="health", noun="facility", nouns="facilities", what="a senior living or healthcare facility",
     title="Energy Plus for senior living and healthcare",
-    h1="You can&rsquo;t turn the building down. So we make it run better.",
+    h1="Lower your energy bill without touching resident comfort.",
     sub="Senior living and healthcare buildings run every hour, with comfort and air quality that can&rsquo;t slip. We diagnose your facility, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a senior living / healthcare facility and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=60000, kwh=100000, kw=150, kw_flat=125, kwh_after=88000,
@@ -141,7 +141,7 @@ FACILITIES = [
     ch3_temp="72&deg;", ch3_same="SAME AIR, SAME COMFORT &middot; ILLUSTRATIVE",
     ch3_title="Two air handling units keeping the same 72 degrees. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
     ch3_note="Energy charge, with less runtime",
-    sig_h="You can&rsquo;t turn the building down, so the savings have to come from how it runs.",
+    sig_h="Your building runs every hour of the year.",
     sig=[
       ("Comfort is care.", "The HVAC can&rsquo;t take a night off. That&rsquo;s exactly why efficiency pays every hour of the year."),
       ("Ventilation sets a floor.", "You can&rsquo;t move less air. We make the fans and motors move the same air with less power."),
@@ -157,7 +157,7 @@ FACILITIES = [
   dict(
     slug="convenience", f="cstore", noun="store", nouns="stores", what="a convenience store",
     title="Energy Plus for convenience stores and fuel",
-    h1="Your coolers never close, so neither does the meter.",
+    h1="Cut cooler and lighting costs at every store.",
     sub="Coolers and cases use more power than anything else in a convenience store, every hour of the year. We diagnose your stores, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run convenience stores (multiple locations) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=4000, kwh=14000, kw=26, kw_flat=22, kwh_after=12180, fleet=25,
@@ -184,7 +184,7 @@ FACILITIES = [
   dict(
     slug="manufacturing", f="ind", noun="plant", nouns="plants", what="a manufacturing plant",
     title="Energy Plus for manufacturing and industrial",
-    h1="Your biggest motors set your power bill.",
+    h1="Cut your plant&rsquo;s demand charges and motor costs.",
     sub="Motors and compressed air use most of a plant&rsquo;s power, and one big motor start can set the month&rsquo;s demand charge. We diagnose your plant, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a manufacturing plant and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=100000, kwh=105000, kw=240, kw_flat=180, kwh_after=94500,
@@ -211,7 +211,7 @@ FACILITIES = [
   dict(
     slug="fitness", f="fit", noun="club", nouns="clubs", what="a fitness center",
     title="Energy Plus for fitness centers",
-    h1="Your members make the heat. You pay to remove it.",
+    h1="Lower your cooling bill and keep members comfortable.",
     sub="Fitness centers have one of the highest cooling shares of any building. We diagnose your club, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a fitness club (or a few) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=25000, kwh=30000, kw=82, kw_flat=66, kwh_after=25500,
@@ -238,7 +238,7 @@ FACILITIES = [
   dict(
     slug="data-centers", f="dc", noun="site", nouns="sites", what="a data center",
     title="Energy Plus for data centers",
-    h1="You pay for every watt twice.",
+    h1="Cut your cooling costs and protect your servers with clean power.",
     sub="Every bit of heat your servers give off, you pay again to remove. We diagnose your site, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run a data center and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=20000, kwh=166000, kw=253, kw_flat=235, kwh_after=149400,
@@ -249,7 +249,7 @@ FACILITIES = [
     ch3_temp="72&deg;", ch3_same="SAME SERVER ROOM TEMPERATURE &middot; ILLUSTRATIVE",
     ch3_title="Two cooling units keeping the same 72 degree server room. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
     ch3_note="Energy charge, with less cooling runtime",
-    sig_h="Every bit of heat your servers give off, you pay again to remove.",
+    sig_h="Cooling is your second biggest cost.",
     sig=[
       ("Cooling is the second biggest cost.", "After the servers, cooling is where the money goes, every hour of the year."),
       ("Every hour counts.", "Your site never slows down, so every bit of cooling efficiency drops straight to the bottom line."),
@@ -265,7 +265,7 @@ FACILITIES = [
   dict(
     slug="multifamily", f="mf", noun="property", nouns="properties", what="a multifamily property",
     title="Energy Plus for multifamily",
-    h1="Your common areas never sleep. Neither does your meter.",
+    h1="Lower your common-area energy costs and raise your NOI.",
     sub="Corridors, lobbies, garages, and amenities run every hour on the building&rsquo;s own meter. We diagnose your property, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I own or manage apartment properties and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=150000, kwh=60000, kw=150, kw_flat=120, kwh_after=52200,
@@ -292,13 +292,13 @@ FACILITIES = [
   dict(
     slug="office", f="office", noun="building", nouns="buildings", what="an office or school",
     title="Energy Plus for offices and schools",
-    h1="Stop paying to cool an empty building.",
+    h1="Stop paying to heat and cool an empty building.",
     sub="Nights and weekends are about two thirds of the week. We diagnose your building, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I run an office building (or a school) and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=60000, kwh=75000, kw=205, kw_flat=160, kwh_after=63750,
     peak_p="A hot afternoon with every floor occupied and every unit running at once. That one 15 minutes sets a demand charge for the whole month. Stagger the big loads, and the charge comes down.",
     ch3_eyebrow="The air",
-    ch3_h="Your fans move air when nobody&rsquo;s breathing it.",
+    ch3_h="Your fans run when the building is empty.",
     ch3_p="Ventilation is often the biggest HVAC line in an office. Fans and units that aren&rsquo;t matched to the building, or to its schedule, run longer and burn power without adding comfort.",
     ch3_temp="72&deg;", ch3_same="SAME COMFORT &middot; ILLUSTRATIVE",
     ch3_title="Two units keeping the same 72 degrees. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
@@ -319,18 +319,18 @@ FACILITIES = [
   dict(
     slug="retail-centers", f="retail", noun="center", nouns="centers", what="a retail center",
     title="Energy Plus for retail centers",
-    h1="Your house meter is leaking NOI.",
+    h1="Lower your house-meter bill and raise your NOI.",
     sub="Every dollar on the house meter you can&rsquo;t bill back comes out of your bottom line. We diagnose your center, handle every fix, and you&rsquo;re cash flow positive from day one.",
     sms="Hi Dan, I own or manage retail centers and I'd like to see what real energy savings could look like, without the sales song and dance. What does it take to qualify?",
     sqft=60000, kwh=50000, kw=170, kw_flat=135, kwh_after=43000,
     peak_p="A hot afternoon with every rooftop unit on the house meter running at once. That one 15 minutes sets a demand charge for the whole month. Stagger the big loads, and the charge comes down.",
     ch3_eyebrow="The common areas",
-    ch3_h="Your rooftop units run on your schedule, not your tenants&rsquo;.",
+    ch3_h="Your rooftop units run when your tenants are closed.",
     ch3_p="Common-area and vacant-suite units still heat and cool, and lighting runs whether anyone is shopping or not. Equipment that isn&rsquo;t matched to the space burns power without adding comfort.",
     ch3_temp="72&deg;", ch3_same="SAME COMFORT &middot; ILLUSTRATIVE",
     ch3_title="Two rooftop units keeping the same 72 degrees. The unmatched one cycles on and off and runs far longer; the matched one runs steadily and less.",
     ch3_note="Energy charge, with less runtime",
-    sig_h="Vacant suites and parking lots still send you a bill. That&rsquo;s NOI leaking out.",
+    sig_h="Vacant suites and parking lots still run up your bill.",
     sig=[
       ("The house meter is all yours.", "Parking lots, corridors, and common areas still send you a bill, and you can&rsquo;t pass it on."),
       ("Vacant suites still pull power.", "Empty spaces still pull HVAC and lighting, and the cost lands on you, not a tenant."),
@@ -507,7 +507,6 @@ def metric_section(m):
         '    <div class="v2-wrap">\n'
         '      <div class="v8-metric__grid">\n'
         '        <div>\n'
-        '          <p class="v2-eyebrow">%(eyebrow)s</p>\n'
         '          <h2 id="metric-h" class="v8-metric__h">%(h)s</h2>\n'
         '          <p class="v8-metric__why">%(why)s</p>\n'
         '        </div>\n'
@@ -615,7 +614,6 @@ def metric3_section(slug, b_default, pct_default):
         '    <div class="v2-wrap">\n'
         '      <div class="v8-metric__grid" data-metric data-kind="%(kind)s"%(adr)s>\n'
         '        <div>\n'
-        '          <p class="v2-eyebrow">%(eyebrow)s</p>\n'
         '          <h2 id="metric-h" class="v8-metric__h">%(h)s</h2>\n'
         '          <p class="v8-metric__why">%(why)s</p>\n'
         '        </div>\n'
@@ -691,7 +689,7 @@ def build(fac, src):
     s = must(s, "<title>Energy Plus · Run better. Spend less.</title>", "<title>%s · Run better. Spend less.</title>" % fac["title"])
 
     # hero
-    s = must(s, '<h1 id="hero-h" data-hero-h1>Stop overpaying for energy.</h1>', '<h1 id="hero-h" data-hero-h1>%s</h1>' % fac["h1"])
+    s = must(s, '<h1 id="hero-h" data-hero-h1>Stop overpaying for energy.</h1>', '<h1 id="hero-h" class="v8-hero-h--fac" data-hero-h1>%s</h1>' % fac["h1"])
     s = must(s, "We diagnose your building, handle every fix, and you&rsquo;re cash flow positive from day one.<sup", fac["sub"].rstrip(".") + ".<sup")
     s = must(s, "Hi Dan, I run a commercial building and I'd like to see what real energy savings could look like at my property, without the sales song and dance. What does it take to qualify?", fac["sms"], count=2)
 
@@ -771,12 +769,11 @@ def build(fac, src):
            '  <section class="v2-section v8-sig" id="your-building" aria-labelledby="sig-h">\n'
            '    <div class="v2-wrap" data-reveal-group>\n'
            '      <div class="v2-secintro v2-reveal">\n'
-           '        <p class="v2-eyebrow">What&rsquo;s different about %s</p>\n'
            '        <h2 id="sig-h">%s</h2>\n'
            '      </div>\n'
            '      <div class="v8-sig__grid">%s\n      </div>\n'
            '    </div>\n'
-           '  </section>\n\n') % (fac["what"], fac["sig_h"], cards)
+           '  </section>\n\n') % (fac["sig_h"], cards)
     s = must(s, "  <!-- THREE COSTS -->", sig + "  <!-- THREE COSTS -->")
 
     # power quality moves up for motor-heavy buildings
@@ -791,7 +788,6 @@ def build(fac, src):
     s = must(s, 'href="../../../walkthrough/">Ask Watt about your building</a>',
              'href="../../../walkthrough/?f=%s">Ask Watt about your %s</a>' % (fac["f"], noun))
     s = must(s, '<h2 id="number-h">See what your building overpays.</h2>', '<h2 id="number-h">See what your %s overpays.</h2>' % noun)
-    s = must(s, "Every answer shows you something about your building.", "Every answer shows you something about your %s." % noun)
     s = must(s, '<div class="v8-watt__seat" data-watt-seat></div>',
              '<div class="v8-watt__seat" data-watt-seat data-lines="%s"></div>' % "|".join(fac["watt_lines"]))
     a = s.index('      <h3 class="v8-door__h v2-reveal">Or see the story for your type of building.</h3>')
@@ -809,7 +805,7 @@ def build(fac, src):
              '<p class="v8-stakes__note">%s</p>' % fac["stakes_note"])
 
     # close
-    s = must(s, "Find out what your building is overpaying.</h2>", "Find out what your %s is overpaying.</h2>" % noun)
+    s = must(s, "Talk with us about your building.</h2>", "Talk with us about your %s.</h2>" % noun)
     s = must(s, "Fifteen minutes to see if your building qualifies.", "Fifteen minutes to see if your %s qualifies." % noun)
     # what a dollar saved is worth, right under the hero
     m = METRICS[fac["slug"]]
