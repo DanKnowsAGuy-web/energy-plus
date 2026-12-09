@@ -689,7 +689,7 @@ def build(fac, src):
     s = must(s, "<title>Energy Plus · Run better. Spend less.</title>", "<title>%s · Run better. Spend less.</title>" % fac["title"])
 
     # hero
-    s = must(s, '<h1 id="hero-h" data-hero-h1>Stop overpaying for energy.</h1>', '<h1 id="hero-h" class="v8-hero-h--fac" data-hero-h1>%s</h1>' % fac["h1"])
+    s = must(s, '<h1 id="hero-h" data-hero-h1>Cut your building&rsquo;s energy overspend.</h1>', '<h1 id="hero-h" class="v8-hero-h--fac" data-hero-h1>%s</h1>' % fac["h1"])
     s = must(s, "We diagnose your building, handle every fix, and you&rsquo;re cash flow positive from day one.<sup", fac["sub"].rstrip(".") + ".<sup")
     s = must(s, "Hi Dan, I run a commercial building and I'd like to see what real energy savings could look like at my property, without the sales song and dance. What does it take to qualify?", fac["sms"], count=2)
 
